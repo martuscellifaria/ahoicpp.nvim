@@ -783,7 +783,7 @@ if __name__ == '__main__':
 
         match(build_selection):
             case "":
-                run_app("Release", "")
+                run_app("Release", "99.99.99", "AhoiTools", "Your project is owned by AhoiTools (of course this is a joke)")
             case "0":
                 print("You selected Release. Please add a version to your build. Format recommended: XX.XX.XX. Hint: you can just press enter and leave it empty.")
                 version = input()
@@ -814,7 +814,7 @@ const char* embedded_version =
     "@PROJECT_NAME@ version: @VERSION@\n"
     "Build type: @CMAKE_BUILD_TYPE@\n"
     "Copyright: @COPYRIGHT@\n"
-    "Company: @COMPANY@\n";
+    "Company: @COMPANY@";
 ]]
 end
 
