@@ -535,6 +535,45 @@ set(COPYRIGHT "Copyright ${COPYRIGHT_YEAR}")
 string(TIMESTAMP BUILD_TIMESTAMP "%Y-%m-%dT%H:%M:%SZ" UTC)
 string(TIMESTAMP BUILD_DATE "%Y%m%d")
 
+find_package(Git QUIET)
+set(GIT_HASH "unknown")
+set(GIT_HASH_SHORT "unknown")
+set(GIT_BRANCH "unknown")
+set(GIT_DIRTY "")
+if(GIT_FOUND AND EXISTS "${CMAKE_SOURCE_DIR}/.git")
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} rev-parse HEAD
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        OUTPUT_VARIABLE GIT_HASH
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} rev-parse --short HEAD
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        OUTPUT_VARIABLE GIT_HASH_SHORT
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} rev-parse --abbrev-ref HEAD
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        OUTPUT_VARIABLE GIT_BRANCH
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+    execute_process(
+        COMMAND ${GIT_EXECUTABLE} status --porcelain
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+        OUTPUT_VARIABLE GIT_STATUS
+        OUTPUT_STRIP_TRAILING_WHITESPACE
+        ERROR_QUIET
+    )
+    if(NOT GIT_STATUS STREQUAL "")
+        set(GIT_DIRTY "-dirty")
+    endif()
+endif()
+
 include(AhoiCppProject.cmake)
 include(AhoiCppExternals.cmake)
 add_library(ahoicpp_externals INTERFACE)
@@ -814,7 +853,9 @@ const char* embedded_version =
     "@PROJECT_NAME@ version: @VERSION@\n"
     "Build type: @CMAKE_BUILD_TYPE@\n"
     "Copyright: @COPYRIGHT@\n"
-    "Company: @COMPANY@";
+    "Company: @COMPANY@\n"
+    "Git hash: @GIT_HASH_SHORT@@GIT_DIRTY@\n"
+    "Git branch: @GIT_BRANCH@";
 ]]
 end
 
@@ -825,6 +866,11 @@ function M.get_version_h_in()
 #define PROJECT_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
 #define PROJECT_VERSION_MINOR @PROJECT_VERSION_MINOR@
 #define PROJECT_VERSION_PATCH @PROJECT_VERSION_PATCH@
+
+#define PROJECT_GIT_HASH "@GIT_HASH@"
+#define PROJECT_GIT_HASH_SHORT "@GIT_HASH_SHORT@"
+#define PROJECT_GIT_BRANCH "@GIT_BRANCH@"
+#define PROJECT_GIT_DIRTY "@GIT_DIRTY@"
 ]]
 end
 
@@ -850,6 +896,8 @@ BEGIN
             VALUE "ProductName", "@PRODUCT@"
             VALUE "ProductVersion", "@VERSION@"
             VALUE "LegalCopyright", "@COPYRIGHT@"
+            VALUE "GitHash", "@GIT_HASH_SHORT@@GIT_DIRTY@"
+            VALUE "GitBranch", "@GIT_BRANCH@"
         END
     END
     BLOCK "VarFileInfo"
