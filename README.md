@@ -1,9 +1,5 @@
 # AhoiCpp
 
-<p align="center">
-<a href="https://github.com/martuscellifaria/ahoicpp.nvim/stargazers"><img src="https://img.shields.io/github/stars/martuscellifaria/ahoicpp.nvim.svg"></a>
-<a href="https://github.com/martuscellifaria/ahoicpp.nvim/releases"><img src="https://img.shields.io/github/downloads/martuscellifaria/ahoicpp.nvim/total.svg"></a>
-</p>
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Neovim](https://img.shields.io/badge/Neovim-0.11+-blue.svg?logo=neovim)](https://neovim.io/)
 [![LuaRocks](https://img.shields.io/luarocks/v/martuscellifaria/ahoicpp.nvim?logo=lua&color=blue)](https://luarocks.org/modules/martuscellifaria/ahoicpp.nvim)
