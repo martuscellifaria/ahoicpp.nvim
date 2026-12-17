@@ -71,6 +71,7 @@ function M.create_main(main_name, use_qt)
 
 	fs.write_file("." .. sep .. ".gitignore", templates.get_gitignore())
 	fs.write_file("." .. sep .. ".clangd", templates.get_clangd_template())
+	fs.write_file("." .. sep .. ".clang-format", templates.get_clang_format_template())
 	fs.write_file(
 		"." .. sep .. "AhoiCppProject.cmake",
 		"# Created automagically by AhoiCpp. Please do not modify this file."

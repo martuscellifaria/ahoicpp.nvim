@@ -991,6 +991,15 @@ Diagnostics:
 ]]
 end
 
+function M.get_clang_format_template()
+	return [[BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+PointerAlignment: Right
+BreakBeforeBraces: Attach
+]]
+end
+
 function M.get_readme_template()
 	return [[# {{PROJECT_NAME}}
 
